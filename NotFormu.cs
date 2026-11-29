@@ -273,8 +273,15 @@ internal sealed class NotFormu : Form
             FileName = (dosyaAdi.Length == 0 ? "Not" : dosyaAdi) + ".txt"
         };
 
-        if (pencere.ShowDialog(this) == DialogResult.OK
-            && DosyaIslemi("Dışa aktarılamadı", () => NotDeposu.MetinAktar(not, pencere.FileName)))
+        if (pencere.ShowDialog(this) != DialogResult.OK)
+            return;
+        if (!string.Equals(Path.GetExtension(pencere.FileName), ".txt", StringComparison.OrdinalIgnoreCase))
+        {
+            MessageBox.Show(this, "Dışa aktarma dosyası .txt uzantılı olmalıdır.", Text,
+                MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            return;
+        }
+        if (DosyaIslemi("Dışa aktarılamadı", () => NotDeposu.MetinAktar(not, pencere.FileName)))
             durum.Text = "TXT dosyası oluşturuldu.";
     }
 
